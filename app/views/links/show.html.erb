@@ -1,34 +1,50 @@
-<h1>Link Encurtado</h1>
+<div style="display: flex; flex-direction: column; align-items: center; margin-top: 100px; font-family: 'Roboto', sans-serif;">
+  <div style="border: 2px solid #d9d9d9; padding: 20px; border-radius: 10px; width: 400px;">
+    <h1 style="text-align: center;">Link Encurtado</h1>
 
-<p>
-  <strong>Original:</strong>
-  <%= @link.original_url %>
-</p>
+    <p>
+      <strong>Original:</strong>
+      <%= @link.original_url %>
+    </p>
 
-<p>
-  <strong>Curto:</strong>
-  <input type="text" id="short_link" value="<%= short_url(@link.short_code) %>" readonly class="border p-1 w-full" />
-</p>
+    <p>
+      <strong>Curto:</strong>
+      <input 
+        type="text" 
+        id="short_link" 
+        value="<%= short_url(@link.short_code) %>" 
+        readonly 
+        style="border: 2px solid #d9d9d9; padding: 6px; width: 96%; border-radius: 4px;" 
+      />
+    </p>
 
-<div style="margin-top: 20px;">
-  <!-- Botão Voltar -->
-  <%= link_to "Voltar", new_link_path, class: "btn btn-secondary" %>
+    <div style="margin-top: 20px; display: flex; gap: 10px; flex-direction: column; ">
+      <!-- Botão Voltar -->
+      <%= link_to "Voltar", new_link_path, style: "color: #007bff; text-decoration: none; text-align: center;" %>
 
-  <!-- Botão Copiar Link -->
-  <button onclick="copyLink()" class="btn btn-primary">Copiar Link</button>
+
+      <!-- Botão Copiar Link -->
+      <button 
+        onclick="copyLink()" 
+        style="padding: 8px 16px; width: 100%; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;"
+      >
+        Copiar Link
+      </button>
+    </div>
+
+    <script>
+      function copyLink() {
+        const copyText = document.getElementById("short_link");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); // Para dispositivos móveis
+        navigator.clipboard.writeText(copyText.value)
+          .then(() => {
+            alert("Link copiado para a área de transferência!");
+          })
+          .catch(() => {
+            alert("Não foi possível copiar o link.");
+          });
+      }
+    </script>
+  </div>
 </div>
-
-<script>
-  function copyLink() {
-    const copyText = document.getElementById("short_link");
-    copyText.select();
-    copyText.setSelectionRange(0, 99999); // Para dispositivos móveis
-    navigator.clipboard.writeText(copyText.value)
-      .then(() => {
-        alert("Link copiado para a área de transferência!");
-      })
-      .catch(() => {
-        alert("Não foi possível copiar o link.");
-      });
-  }
-</script>
