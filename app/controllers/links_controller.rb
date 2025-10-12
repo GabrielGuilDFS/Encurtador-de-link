@@ -1,4 +1,6 @@
 class LinksController < ApplicationController
+  before_action :authenticate_user!
+
   def new
     @link = Link.new
   end
@@ -24,7 +26,7 @@ class LinksController < ApplicationController
       render plain: "Link não encontrado", status: 404
     end
   end
-  
+
   private
 
   def link_params
