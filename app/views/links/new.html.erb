@@ -1,0 +1,12 @@
+<h1>Criar Link Curto</h1>
+
+<%= form_with model: @link, local: true do |f| %>
+  <div>
+    <%= f.label :original_url, "URL Original" %>
+    <%= f.text_field :original_url %>
+  </div>
+
+  <div>
+    <%= f.submit "Encurtar" %>
+  </div>
+<% end %>

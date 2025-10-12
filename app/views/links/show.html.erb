@@ -1,0 +1,34 @@
+<h1>Link Encurtado</h1>
+
+<p>
+  <strong>Original:</strong>
+  <%= @link.original_url %>
+</p>
+
+<p>
+  <strong>Curto:</strong>
+  <input type="text" id="short_link" value="<%= short_url(@link.short_code) %>" readonly class="border p-1 w-full" />
+</p>
+
+<div style="margin-top: 20px;">
+  <!-- Botão Voltar -->
+  <%= link_to "Voltar", new_link_path, class: "btn btn-secondary" %>
+
+  <!-- Botão Copiar Link -->
+  <button onclick="copyLink()" class="btn btn-primary">Copiar Link</button>
+</div>
+
+<script>
+  function copyLink() {
+    const copyText = document.getElementById("short_link");
+    copyText.select();
+    copyText.setSelectionRange(0, 99999); // Para dispositivos móveis
+    navigator.clipboard.writeText(copyText.value)
+      .then(() => {
+        alert("Link copiado para a área de transferência!");
+      })
+      .catch(() => {
+        alert("Não foi possível copiar o link.");
+      });
+  }
+</script>
